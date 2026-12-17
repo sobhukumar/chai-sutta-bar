@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chai Sutta Bar, Keonjhar | Kulhad Chai, Café Bites &amp; Conversations</title>
+    <meta
+      name="description"
+      content="Experience Chai Sutta Bar in Keonjhar, Odisha. Step inside for steaming kulhad chai, signature café beverages, quick bites, cozy ambience, music, and unhurried conversations."
+    />
+    <meta
+      name="keywords"
+      content="Chai Sutta Bar Keonjhar, Chai cafe Keonjhar Odisha, Kulhad Chai Keonjhar, Cafe in Keonjhar, Coffee and snacks Keonjhar"
+    />
+    <meta name="theme-color" content="#21150F" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:title" content="Chai Sutta Bar, Keonjhar | Not Just A Cup Of Chai" />
+    <meta
+      property="og:description"
+      content="A cinematic café experience in Keonjhar, Odisha — desi chai culture, warm evenings, and good company."
+    />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1768345758398-24da9724e090?auto=format&fit=crop&w=1400&q=80"
+    />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chai Sutta Bar, Keonjhar | Good Chai. Great Conversations." />
+    <meta
+      name="twitter:description"
+      content="Visit Chai Sutta Bar in Keonjhar, Odisha for kulhad chai, coffee, snacks, and warm café vibes."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+
+    <!-- Google Fonts: Cormorant Garamond (Luxury Editorial Serif) + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Structured Data (Verified Business Information Only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Chai Sutta Bar",
+        "servesCuisine": ["Indian Chai", "Coffee", "Cafe Snacks", "Fast Food"],
+        "telephone": "+91 9124024350",
+        "email": "info@chaisuttabarindia.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Keonjhar",
+          "addressRegion": "Odisha",
+          "addressCountry": "IN"
+        },
+        "hasMap": "https://maps.app.goo.gl/YBfpwvkB8hqXN4D27"
+      }
+    </script>
+
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#menu">Skip to Menu</a>
+
+    <!-- =====================================================================
+         PHASE 1: ONE-TIME VIDEO PRELOADER
+         ===================================================================== -->
+    <div id="preloader" class="preloader" aria-label="Loading Chai Sutta Bar experience" role="status">
+      <div class="preloader__media" aria-hidden="true">
+        <img
+          id="preloader-fallback-img"
+          class="preloader__fallback"
+          src="https://plus.unsplash.com/premium_photo-1674406481284-43eba097a291?auto=format&fit=crop&w=1200&q=80"
+          alt=""
+        />
+      </div>
+
+      <div class="preloader__content">
+        <div class="preloader__steam" aria-hidden="true">
+          <span class="steam-wisp steam-wisp--1"></span>
+          <span class="steam-wisp steam-wisp--2"></span>
+          <span class="steam-wisp steam-wisp--3"></span>
+        </div>
+
+        <div class="preloader__video-stage">
+          <video
+            id="preloader-video"
+            class="preloader__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <img
+            id="preloader-logo"
+            class="preloader__logo"
+            src="./assets/images/logo.svg"
+            alt="Chai Sutta Bar Keonjhar"
+            width="240"
+            height="66"
+          />
+        </div>
+
+        <p class="preloader__brand-title">CHAI SUTTA BAR</p>
+        <p class="preloader__tagline">Brewing Your Experience...</p>
+
+        <div class="preloader__meter" aria-hidden="true">
+          <div class="preloader__track">
+            <div id="preloader-progress-fill" class="preloader__fill"></div>
+          </div>
+          <span id="preloader-percent" class="preloader__percent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         PHASE 3 & 4: STICKY NAVIGATION BAR (HIDDEN DURING PRELOADER & VIDEO)
+         ===================================================================== -->
+    <header id="site-navbar" class="navbar is-hidden" aria-label="Primary Navigation">
+      <div class="navbar__inner container">
+        <a href="#home" class="navbar__brand" aria-label="Chai Sutta Bar Home">
+          <video
+            id="navbar-logo-video"
+            class="navbar__brand-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+          <img
+            id="navbar-logo"
+            class="navbar__brand-fallback"
+            src="./assets/images/logo.svg"
+            alt="Chai Sutta Bar"
+            width="185"
+            height="50"
+          />
+          <span class="navbar__brand-text">
+            <strong>CHAI SUTTA BAR</strong>
+            <small>KEONJHAR &bull; ODISHA</small>
+          </span>
+        </a>
+
+        <nav class="navbar__links" aria-label="Main sections">
+          <a href="#home" class="nav-link" data-section="home">Home</a>
+          <a href="#menu" class="nav-link" data-section="menu">Menu</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+          <a href="#gallery" class="nav-link" data-section="gallery">Gallery</a>
+          <a href="#reviews" class="nav-link" data-section="reviews">Reviews</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="navbar__actions">
+          <a href="#location" class="btn btn--terracotta navbar__cta">Visit Café</a>
+          <button
+            id="nav-toggle"
+            class="navbar__toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer__backdrop" data-close-drawer></div>
+      <aside class="mobile-drawer__panel" aria-label="Mobile menu">
+        <div class="mobile-drawer__head">
+          <a href="#home" class="navbar__brand brand-video-badge drawer-link" aria-label="Chai Sutta Bar Home">
+            <video
+              id="drawer-logo-video"
+              class="navbar__brand-video js-brand-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+            <img
+              id="drawer-logo"
+              class="navbar__brand-fallback"
+              src="./assets/images/logo.svg"
+              alt="Chai Sutta Bar"
+              width="165"
+              height="45"
+            />
+            <span class="navbar__brand-text">
+              <strong>CHAI SUTTA BAR</strong>
+              <small>KEONJHAR &bull; ODISHA</small>
+            </span>
+          </a>
+          <button
+            id="drawer-close"
+            class="mobile-drawer__close"
+            type="button"
+            aria-label="Close navigation menu"
+            data-close-drawer
+          >
+            &times;
+          </button>
+        </div>
+        <nav class="mobile-drawer__nav">
+          <a href="#home" class="drawer-link" data-section="home">Home</a>
+          <a href="#menu" class="drawer-link" data-section="menu">Menu</a>
+          <a href="#about" class="drawer-link" data-section="about">About</a>
+          <a href="#experience" class="drawer-link" data-section="experience">Experience</a>
+          <a href="#gallery" class="drawer-link" data-section="gallery">Gallery</a>
+          <a href="#reviews" class="drawer-link" data-section="reviews">Reviews</a>
+          <a href="#contact" class="drawer-link" data-section="contact">Contact</a>
+        </nav>
+        <div class="mobile-drawer__footer">
+          <a href="#location" class="btn btn--gold btn--full drawer-link">Visit Café</a>
+          <p class="mobile-drawer__city">Keonjhar, Odisha</p>
+        </div>
+      </aside>
+    </div>
+
+    <main id="main-content">
+      <!-- ===================================================================
+           PHASE 2: CINEMATIC SCROLL-CONTROLLED VIDEO JOURNEY
+           =================================================================== -->
+      <section id="home" class="cinematic-hero" aria-label="Cinematic Café Walkthrough">
+        <div id="hero-sticky" class="cinematic-hero__sticky">
+          <!-- HTML5 Scroll-Controlled Video -->
+          <video
+            id="hero-video"
+            class="cinematic-hero__video"
+            muted
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+          ></video>
+
+          <!-- Graceful Fallback Stage (Used if video cannot seek/load or reduced motion) -->
+          <div id="hero-fallback-stage" class="cinematic-hero__fallback" aria-hidden="true">
+            <img
+              id="hero-fallback-img"
+              src="https://images.unsplash.com/photo-1768345758398-24da9724e090?auto=format&fit=crop&w=1400&q=80"
+              alt="Chai Sutta Bar Keonjhar exterior at night"
+            />
+          </div>
+
+          <!-- Atmospheric Vignette (Does not obscure café visuals) -->
+          <div class="cinematic-hero__vignette" aria-hidden="true"></div>
+
+          <!-- Subtle Opening Scroll Indicator -->
+          <div id="hero-scroll-cue" class="hero-scroll-cue" aria-hidden="true">
+            <span class="hero-scroll-cue__label">Scroll to step inside</span>
+            <span class="hero-scroll-cue__line"></span>
+          </div>
+
+          <!-- Minimal Cinematic Typography Beats -->
+          <div class="cinematic-hero__beats">
+            <div class="hero-beat" data-beat="1">
+              <span class="hero-beat__eyebrow">Keonjhar, Odisha</span>
+              <h1 class="hero-beat__title">NOT JUST A CUP OF CHAI.</h1>
+            </div>
+            <div class="hero-beat" data-beat="2">
+              <span class="hero-beat__eyebrow">Warmth After Dusk</span>
+              <p class="hero-beat__title">IT’S A FEELING.</p>
+            </div>
+            <div class="hero-beat" data-beat="3">
+              <span class="hero-beat__eyebrow">At The Counter</span>
+              <p class="hero-beat__title">IT’S A PLACE TO CONNECT.</p>
+            </div>
+          </div>
+
+          <!-- Bottom Progress Hairline & Counter Transition Veil -->
+          <div class="cinematic-hero__progress" aria-hidden="true">
+            <div id="hero-progress-bar" class="cinematic-hero__progress-bar"></div>
+          </div>
+          <div id="hero-transition-veil" class="cinematic-hero__veil" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PHASE 3 & 4: MENU SECTION (REVEALED AT COUNTER COMPLETION)
+           =================================================================== -->
+      <section id="menu" class="section section--cream menu-section">
+        <div class="container">
+          <header class="section-header section-header--center reveal-up">
+            <span class="eyebrow eyebrow--terracotta">OUR MENU</span>
+            <h2 class="section-title">A LITTLE TASTE OF HAPPINESS</h2>
+            <p class="section-subtitle">
+              Discover the flavours behind every great conversation.
+            </p>
+          </header>
+
+          <!-- Collection Filter Groupings -->
+          <div id="menu-collections" class="csb-menu-collections reveal-up" aria-label="Menu Collections"></div>
+
+          <!-- 21 Category Navigation Tabs -->
+          <div class="csb-menu-tabs-wrap reveal-up">
+            <div
+              id="menu-filters"
+              class="csb-menu-tabs"
+              role="tablist"
+              aria-label="Menu Categories"
+            ></div>
+          </div>
+
+          <!-- Editorial Split Showcase: Floating Hero Cutout + Menu Board -->
+          <div id="csb-menu-stage" class="csb-menu-stage">
+            <div class="csb-menu-visual" id="menu-visual-tilt">
+              <div class="csb-menu-visual__meta">
+                <span id="menu-cat-number" class="csb-menu-visual__num">01</span>
+                <span id="menu-cat-collection" class="csb-menu-visual__col">Chai &amp; Coffee</span>
+              </div>
+              <div class="csb-menu-visual__float">
+                <img
+                  id="menu-hero-img"
+                  class="csb-menu-visual__img"
+                  src="./assets/images/chai.png"
+                  alt="Steaming kulhad chai with jaggery and fresh tea leaves"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="csb-menu-board" aria-live="polite">
+              <div class="csb-menu-board__head">
+                <div>
+                  <h3 id="menu-board-title" class="csb-menu-board__title">Chai</h3>
+                  <p id="menu-board-count" class="csb-menu-board__count">11 items</p>
+                </div>
+                <span class="csb-menu-board__currency">Prices in INR (&#8377;)</span>
+              </div>
+
+              <ul id="menu-items-list" class="csb-menu-list"></ul>
+
+              <div id="menu-extras-box" class="csb-menu-extras" hidden>
+                <div class="csb-menu-extras__head">
+                  <span class="csb-menu-extras__label">ADD-ONS</span>
+                  <span class="csb-menu-extras__hint">Optional extras</span>
+                </div>
+                <ul id="menu-extras-list" class="csb-menu-extras__list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu Footer CTA -->
+          <div class="menu-cta-banner reveal-up">
+            <div class="menu-cta-banner__text">
+              <h3>Visit Us &amp; Enjoy Your Favourites.</h3>
+              <p>Freshly brewed kulhad chai and café bites served warm in Keonjhar.</p>
+            </div>
+            <div class="menu-cta-banner__actions">
+              <a href="#location" class="btn btn--terracotta">Visit Café</a>
+              <a
+                id="menu-directions-link"
+                href="https://maps.app.goo.gl/YBfpwvkB8hqXN4D27"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-dark"
+              >
+                Get Directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ABOUT SECTION
+           =================================================================== -->
+      <section id="about" class="section section--espresso about-section">
+        <div class="container">
+          <div class="about-layout">
+            <div class="about-layout__media">
+              <figure class="about-frame about-frame--primary reveal-image">
+                <img
+                  id="about-img-interior"
+                  src="https://images.unsplash.com/photo-1556742393-d75f468bfcb0?auto=format&fit=crop&w=1400&q=80"
+                  alt="Cozy interior seating at Chai Sutta Bar Keonjhar"
+                  loading="lazy"
+                />
+              </figure>
+              <figure class="about-frame about-frame--secondary reveal-image" data-parallax="0.08">
+                <img
+                  id="about-img-chai"
+                  src="https://images.unsplash.com/photo-1761483281417-778013dc0177?auto=format&fit=crop&w=1200&q=80"
+                  alt="Steaming kulhad chai served warm"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+
+            <div class="about-layout__content reveal-up">
+              <span class="eyebrow eyebrow--gold">Our Spirit</span>
+              <h2 class="section-title section-title--light">MORE THAN JUST CHAI.</h2>
+              <p class="about-subheading">Where Every Cup Has A Story.</p>
+
+              <p class="about-copy">
+                At Chai Sutta Bar in Keonjhar, a kulhad of chai is never rushed. It is the excuse
+                that brings college friends together after lectures, turns evening walks into
+                hour-long stories, and gives you a warm corner to pause after a long day.
+              </p>
+              <p class="about-copy">
+                Surrounded by warm wood, amber lighting, chai-inspired wall art, and familiar
+                melodies from the acoustic corner, every table is designed for unhurried
+                conversations, comfort food, and memorable moments.
+              </p>
+
+              <div class="about-pillars">
+                <div class="about-pillar">
+                  <span class="about-pillar__num">01</span>
+                  <div>
+                    <h4>Earthen Kulhad Craft</h4>
+                    <p>Traditional clay warmth paired with comforting café flavours.</p>
+                  </div>
+                </div>
+                <div class="about-pillar">
+                  <span class="about-pillar__num">02</span>
+                  <div>
+                    <h4>Made for Company</h4>
+                    <p>Thoughtful seating built for friends, laughter, and relaxed evenings.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           EXPERIENCE / FEATURES SECTION
+           =================================================================== -->
+      <section id="experience" class="section section--cream experience-section">
+        <div class="container">
+          <header class="section-header reveal-up">
+            <span class="eyebrow eyebrow--forest">The Keonjhar Vibe</span>
+            <h2 class="section-title">WHAT MAKES US SPECIAL?</h2>
+            <p class="section-subtitle">
+              Six reasons every evening feels right inside Chai Sutta Bar.
+            </p>
+          </header>
+
+          <div class="experience-grid">
+            <article class="exp-card reveal-up">
+              <div class="exp-card__media">
+                <img
+                  id="exp-img-1"
+                  src="https://images.unsplash.com/photo-1761483281417-778013dc0177?auto=format&fit=crop&w=1200&q=80"
+                  alt="Desi Chai Culture in clay kulhads"
+                  loading="lazy"
+                />
+              </div>
+              <div class="exp-card__body">
+                <span class="exp-card__index">01</span>
+                <h3>Desi Chai Culture</h3>
+                <p>Rooted in the warmth of traditional kulhad chai and familiar Indian spice notes.</p>
+              </div>
+            </article>
+
+            <article class="exp-card reveal-up">
+              <div class="exp-card__media">
+                <img
+                  id="exp-img-2"
+                  src="https://images.unsplash.com/photo-1752756992329-961db6366376?auto=format&fit=crop&w=1400&q=80"
+                  alt="Cozy café ambience with warm lights"
+                  loading="lazy"
+                />
+              </div>
+              <div class="exp-card__body">
+                <span class="exp-card__index">02</span>
+                <h3>Cozy Café Ambience</h3>
+                <p>Soft evening lighting, rich wood tones, and welcoming seating that invites you to stay.</p>
+              </div>
+            </article>
+
+            <article class="exp-card reveal-up">
+              <div class="exp-card__media">
+                <img
+                  id="exp-img-3"
+                  src="https://images.unsplash.com/photo-1768345758398-24da9724e090?auto=format&fit=crop&w=1400&q=80"
+                  alt="A place to connect at night"
+                  loading="lazy"
+                />
+              </div>
+              <div class="exp-card__body">
+                <span class="exp-card__index">03</span>
+                <h3>A Place to Connect</h3>
+                <p>Keonjhar’s friendly meeting spot for catch-ups, study breaks, and evening addas.</p>
+              </div>
+            </article>
+
+            <article class="exp-card reveal-up">
+              <div class="exp-card__media">
+                <img
+                  id="exp-img-4"
+                  src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80"
+                  alt="Delicious café food and beverages"
+                  loading="lazy"
+                />
+              </div>
+              <div class="exp-card__body">
+                <span class="exp-card__index">04</span>
+                <h3>Delicious Food &amp; Beverages</h3>
+                <p>From cold coffee and mojitos to freshly prepared burgers, pizzas, pasta, and maggi.</p>
+              </div>
+            </article>
+
+            <article class="exp-card reveal-up">
+              <div class="exp-card__media">
+                <img
+                  id="exp-img-5"
+                  src="https://images.unsplash.com/photo-1785482460310-6d4a6dee5a13?auto=format&fit=crop&w=1200&q=80"
+                  alt="Music corner with guitar and chai wall"
+                  loading="lazy"
+                />
+              </div>
+              <div class="exp-card__body">
+                <span class="exp-card__index">05</span>
+                <h3>Music &amp; Good Vibes</h3>
+                <p>An uplifting soundtrack and an acoustic guitar corner that keeps the mood alive.</p>
+              </div>
+            </article>
+
+            <article class="exp-card reveal-up">
+              <div class="exp-card__media">
+                <img
+                  id="exp-img-6"
+                  src="https://images.unsplash.com/photo-1757010055723-fccb3bb5c4ce?auto=format&fit=crop&w=1400&q=80"
+                  alt="Green and white café service counter"
+                  loading="lazy"
+                />
+              </div>
+              <div class="exp-card__body">
+                <span class="exp-card__index">06</span>
+                <h3>Memorable Moments</h3>
+                <p>Small celebrations, rainy-evening teas, and stories that turn into rituals.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           INTERIOR GALLERY + FULL-SCREEN LIGHTBOX
+           =================================================================== -->
+      <section id="gallery" class="section section--espresso gallery-section">
+        <div class="container">
+          <header class="section-header section-header--split reveal-up">
+            <div>
+              <span class="eyebrow eyebrow--gold">Inside The Café</span>
+              <h2 class="section-title section-title--light">SPACES &amp; CORNERS</h2>
+            </div>
+            <p class="section-subtitle section-subtitle--light">
+              From the glowing entrance and multilingual chai wall to the guitar corner and
+              green-and-white counter — click any frame to inspect up close.
+            </p>
+          </header>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           CUSTOMER REVIEWS SLIDER (EDITABLE PLACEHOLDERS)
+           =================================================================== -->
+      <section id="reviews" class="section section--cream reviews-section">
+        <div class="container">
+          <header class="section-header section-header--center reveal-up">
+            <span class="eyebrow eyebrow--terracotta">Community Voices</span>
+            <h2 class="section-title">GOOD CHAI. GOOD COMPANY. GOOD MEMORIES.</h2>
+            <p class="section-subtitle">
+              Guest stories from Keonjhar. Editable placeholders until verified Google reviews are added.
+            </p>
+          </header>
+
+          <div class="reviews-slider reveal-up" aria-roledescription="carousel" aria-label="Guest Reviews">
+            <div class="reviews-slider__viewport">
+              <div id="reviews-track" class="reviews-slider__track"></div>
+            </div>
+
+            <div class="reviews-slider__controls">
+              <button
+                id="reviews-prev"
+                class="slider-btn"
+                type="button"
+                aria-label="Previous review"
+              >
+                &#8592;
+              </button>
+              <div id="reviews-dots" class="slider-dots" role="tablist" aria-label="Choose review"></div>
+              <button
+                id="reviews-next"
+                class="slider-btn"
+                type="button"
+                aria-label="Next review"
+              >
+                &#8594;
+              </button>
+            </div>
+          </div>
+
+          <div class="reviews-cta">
+            <a
+              id="reviews-google-link"
+              href="https://maps.app.goo.gl/YBfpwvkB8hqXN4D27"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline-dark"
+            >
+              Read or Leave a Review on Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           LOCATION SECTION
+           =================================================================== -->
+      <section id="location" class="section section--brown location-section">
+        <div class="container">
+          <div class="location-layout">
+            <div class="location-layout__info reveal-up">
+              <span class="eyebrow eyebrow--gold">Find Us</span>
+              <h2 class="section-title section-title--light">YOUR NEXT CHAI BREAK IS HERE.</h2>
+              <p class="location-lead">
+                Drop by Chai Sutta Bar in Keonjhar, Odisha for a quiet morning cup or a lively
+                evening catch-up.
+              </p>
+
+              <dl class="location-details">
+                <div class="location-detail">
+                  <dt>Café</dt>
+                  <dd id="loc-business-name">Chai Sutta Bar — Keonjhar, Odisha</dd>
+                </div>
+                <div class="location-detail">
+                  <dt>Address</dt>
+                  <dd id="loc-address">Chai Sutta Bar, Keonjhar, Odisha</dd>
+                </div>
+                <div class="location-detail">
+                  <dt>Opening Hours</dt>
+                  <dd id="loc-hours">To be updated in js/config.js</dd>
+                </div>
+                <div class="location-detail">
+                  <dt>Contact</dt>
+                  <dd id="loc-phone"><a href="tel:919124024350">+91 9124024350</a></dd>
+                </div>
+                <div class="location-detail">
+                  <dt>Email</dt>
+                  <dd id="loc-email"><a href="mailto:info@chaisuttabarindia.com">info@chaisuttabarindia.com</a></dd>
+                </div>
+              </dl>
+
+              <div class="location-actions">
+                <a
+                  id="loc-directions-btn"
+                  href="https://maps.app.goo.gl/YBfpwvkB8hqXN4D27"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--gold"
+                >
+                  Get Directions
+                </a>
+                <a
+                  id="loc-whatsapp-btn"
+                  href="#contact"
+                  class="btn btn--outline-light"
+                >
+                  Message via WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="location-layout__map reveal-image">
+              <div class="map-frame">
+                <iframe
+                  id="google-map-iframe"
+                  title="Chai Sutta Bar Keonjhar Location Map"
+                  src="https://www.google.com/maps?q=Chai+Sutta+Bar+Keonjhar+Odisha&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           CONTACT SECTION
+           =================================================================== -->
+      <section id="contact" class="section section--cream contact-section">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-layout__intro reveal-up">
+              <span class="eyebrow eyebrow--terracotta">Say Hello</span>
+              <h2 class="section-title">CONNECT WITH US</h2>
+              <p class="contact-lead">
+                Planning a group hang-out, acoustic evening, or quick inquiry in Keonjhar? Send us
+                a note below or connect directly on WhatsApp.
+              </p>
+
+              <div class="contact-card">
+                <h3>Direct Café Channels</h3>
+                <p id="contact-whatsapp-note">
+                  Reach Chai Sutta Bar, Keonjhar on WhatsApp (+91 9124024350) or email us at
+                  <a href="mailto:info@chaisuttabarindia.com" style="text-decoration: underline;">info@chaisuttabarindia.com</a>.
+                </p>
+                <div class="contact-card__actions">
+                  <a
+                    id="contact-whatsapp-direct"
+                    href="https://wa.me/919124024350?text=Hello%20Chai%20Sutta%20Bar%20Keonjhar!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--forest"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <form id="contact-form" class="contact-form reveal-up" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="e.g., Aarav Mohanty"
+                    required
+                  />
+                  <span class="form-error" id="err-name" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-phone">Phone Number <span aria-hidden="true">*</span></label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="e.g., 9876543210"
+                    required
+                  />
+                  <span class="form-error" id="err-phone" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Email Address <span>(Optional)</span></label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                />
+                <span class="form-error" id="err-email" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell us what you're looking for..."
+                  required
+                ></textarea>
+                <span class="form-error" id="err-message" aria-live="polite"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--terracotta btn--lg">Send Inquiry</button>
+                <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer id="site-footer" class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a href="#home" class="navbar__brand brand-video-badge brand-video-badge--footer" aria-label="Chai Sutta Bar Home">
+              <video
+                id="footer-logo-video"
+                class="navbar__brand-video js-brand-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+              ></video>
+              <img
+                id="footer-logo"
+                class="navbar__brand-fallback"
+                src="./assets/images/logo.svg"
+                alt="Chai Sutta Bar Keonjhar"
+                width="200"
+                height="54"
+                loading="lazy"
+              />
+              <span class="navbar__brand-text">
+                <strong>CHAI SUTTA BAR</strong>
+                <small>KEONJHAR &bull; ODISHA</small>
+              </span>
+            </a>
+            <p class="footer__desc">
+              Desi chai culture, warm conversations, and handcrafted café comfort in Keonjhar,
+              Odisha.
+            </p>
+            <div class="footer__socials">
+              <a
+                id="footer-instagram"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chai Sutta Bar on Instagram"
+              >
+                Instagram
+              </a>
+              <a
+                id="footer-facebook"
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chai Sutta Bar on Facebook"
+              >
+                Facebook
+              </a>
+              <a
+                id="footer-maps"
+                href="https://maps.app.goo.gl/YBfpwvkB8hqXN4D27"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Directions on Google Maps"
+              >
+                Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="footer__col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#menu">The Menu</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4>Menu Categories</h4>
+            <ul id="footer-categories" class="footer__categories"></ul>
+          </div>
+
+          <div class="footer__col">
+            <h4>Visit Keonjhar</h4>
+            <ul class="footer__contact-list">
+              <li id="footer-address">Chai Sutta Bar, Keonjhar, Odisha</li>
+              <li id="footer-hours">Hours: Update in js/config.js</li>
+              <li id="footer-phone">Phone: <a href="tel:919124024350">+91 9124024350</a></li>
+              <li id="footer-email">Email: <a href="mailto:info@chaisuttabarindia.com">info@chaisuttabarindia.com</a></li>
+              <li>
+                <a
+                  id="footer-directions-link"
+                  href="https://maps.app.goo.gl/YBfpwvkB8hqXN4D27"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer__map-link"
+                >
+                  Open in Google Maps &rarr;
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p>&copy; <span id="footer-year"></span> Chai Sutta Bar, Keonjhar. All rights reserved.</p>
+          <p class="footer__tagline">Not Just A Cup Of Chai. It’s A Feeling.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         GALLERY FULL-SCREEN LIGHTBOX
+         ===================================================================== -->
+    <div
+      id="gallery-lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gallery Image Viewer"
+      hidden
+    >
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__stage">
+        <button
+          id="lightbox-close"
+          class="lightbox__close"
+          type="button"
+          aria-label="Close gallery viewer"
+          data-lightbox-close
+        >
+          &times;
+        </button>
+
+        <button id="lightbox-prev" class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">
+          &#8592;
+        </button>
+
+        <figure class="lightbox__figure">
+          <img id="lightbox-img" alt="" />
+          <figcaption class="lightbox__caption">
+            <span id="lightbox-category" class="lightbox__category"></span>
+            <h3 id="lightbox-title"></h3>
+            <p id="lightbox-desc"></p>
+            <span id="lightbox-counter" class="lightbox__counter"></span>
+          </figcaption>
+        </figure>
+
+        <button id="lightbox-next" class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">
+          &#8594;
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Bottom-Right WhatsApp Button -->
+    <a
+      id="floating-whatsapp"
+      class="whatsapp-fab"
+      href="https://wa.me/919124024350?text=Hello%20Chai%20Sutta%20Bar%2C%20Keonjhar!"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Chai Sutta Bar Keonjhar on WhatsApp"
+      title="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="currentColor">
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.72A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.03 0-4.01-.55-5.74-1.59l-.41-.24-3.96 1.02 1.06-3.86-.27-.43A10.57 10.57 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.43 5.45 4.81.76.33 1.36.52 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z" />
+      </svg>
+      <span class="whatsapp-fab__label">WhatsApp</span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="./js/config.js" defer></script>
+    <script src="./js/menu-data.js" defer></script>
+    <script src="./js/reviews-data.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>

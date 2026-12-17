@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 76" fill="none" role="img" aria-label="Chai Sutta Bar Keonjhar">
+  <defs>
+    <linearGradient id="csbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9A45B"/>
+      <stop offset="100%" stop-color="#C65C2E"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem badge -->
+  <circle cx="38" cy="38" r="33" fill="#21150F" stroke="url(#csbGold)" stroke-width="2"/>
+  <circle cx="38" cy="38" r="28" stroke="#D9A45B" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 3"/>
+  <!-- Steam wisps -->
+  <path d="M31 23C31 19 34 18 33 14" stroke="#D9A45B" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M38 22C38 17 41 16 40 12" stroke="#F5EBDD" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M45 23C45 19 48 18 47 14" stroke="#D9A45B" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Clay Kulhad silhouette -->
+  <path d="M26 28H50L46.5 51.5C46.2 53.5 44.5 55 42.5 55H33.5C31.5 55 29.8 53.5 29.5 51.5L26 28Z" fill="#C65C2E" stroke="#F5EBDD" stroke-width="1.4"/>
+  <path d="M24.5 28H51.5" stroke="#D9A45B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M28.5 39H47.5" stroke="#21150F" stroke-opacity="0.35" stroke-width="1.4"/>
+  <!-- Wordmark -->
+  <text x="84" y="34" fill="#F5EBDD" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" letter-spacing="1.8">CHAI SUTTA BAR</text>
+  <text x="85" y="53" fill="#D9A45B" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="4.2">KEONJHAR • ODISHA</text>
+</svg>

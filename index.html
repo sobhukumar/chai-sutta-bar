@@ -99,6 +99,12 @@
         </div>
 
         <div class="preloader__video-stage">
+          <canvas
+            id="preloader-canvas"
+            class="preloader__canvas"
+            aria-hidden="true"
+            hidden
+          ></canvas>
           <video
             id="preloader-video"
             class="preloader__video"
@@ -258,6 +264,14 @@
             preload="auto"
             disablepictureinpicture
           ></video>
+
+          <!-- Frame-by-Frame Scroll Canvas (Used when Cloudinary frame sequence is active) -->
+          <canvas
+            id="hero-canvas"
+            class="cinematic-hero__canvas"
+            aria-hidden="true"
+            hidden
+          ></canvas>
 
           <!-- Graceful Fallback Stage (Used if video cannot seek/load or reduced motion) -->
           <div id="hero-fallback-stage" class="cinematic-hero__fallback" aria-hidden="true">
@@ -984,6 +998,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
     <script src="./js/config.js" defer></script>
+    <script src="./js/hero-frames.js" defer></script>
     <script src="./js/menu-data.js" defer></script>
     <script src="./js/reviews-data.js" defer></script>
     <script src="./js/app.js" defer></script>

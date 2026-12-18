@@ -7,6 +7,7 @@
   "use strict";
 
   const CONFIG = window.CSB_CONFIG || {};
+  const HERO_FRAMES = window.CSB_HERO_FRAMES || { desktop: [], mobile: [], intro: [] };
   const MENU_DATA = window.CSB_MENU_DATA || [];
   const MENU_COLLECTIONS = window.CSB_MENU_COLLECTIONS || [];
   const MENU_IMAGES = window.menuCategoryImages || {};
@@ -22,6 +23,14 @@
     menuItemTween: null,
     menuSwapTimer: null,
     currentVideoMode: null, // 'desktop' | 'mobile'
+    useFrameSequence: false,
+    frameUrls: [],
+    frameImages: [],
+    frameReady: [],
+    frameRequested: [],
+    targetFrameIndex: 0,
+    smoothedFrameIndex: 0,
+    drawnFrameIndex: -1,
     heroTrigger: null,
     heroRafId: null,
     targetVideoTime: 0,
@@ -256,11 +265,76 @@
     document.body.classList.add("is-locked");
 
     const videoEl = document.getElementById("preloader-video");
+    const canvasEl = document.getElementById("preloader-canvas");
     const fillEl = document.getElementById("preloader-progress-fill");
     const percentEl = document.getElementById("preloader-percent");
 
-    // Load separate preloader video ONLY if a real URL is configured
-    if (videoEl && isRealUrl(CONFIG.PRELOADER_VIDEO_URL)) {
+    const introFrames = Array.isArray(HERO_FRAMES.intro) ? HERO_FRAMES.intro : [];
+    const useIntroCanvas = Boolean(canvasEl && introFrames.length > 0 && !PREFERS_REDUCED_MOTION);
+    const introImages = useIntroCanvas ? new Array(introFrames.length) : [];
+    let lastIntroFrameDrawn = -1;
+    let progress = 0;
+    let dismissed = false;
+    const minDuration = PREFERS_REDUCED_MOTION ? 250 : useIntroCanvas ? 2500 : 2100;
+    const maxCapMs = 3800;
+    const startTime = performance.now();
+
+    function drawIntroFrame(idx) {
+      if (!canvasEl || !introImages.length) return;
+      let img = introImages[idx];
+      if (!img || !img.complete || !img.naturalWidth) {
+        for (let off = 1; off < introImages.length; off++) {
+          const p = idx - off;
+          if (p >= 0 && introImages[p] && introImages[p].complete && introImages[p].naturalWidth) {
+            img = introImages[p];
+            break;
+          }
+        }
+      }
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(1, Math.round(canvasEl.clientWidth * dpr));
+      const ch = Math.max(1, Math.round(canvasEl.clientHeight * dpr));
+      if (canvasEl.width !== cw || canvasEl.height !== ch) {
+        canvasEl.width = cw;
+        canvasEl.height = ch;
+      }
+      const ctx = canvasEl.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, cw, ch);
+      const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+      lastIntroFrameDrawn = idx;
+    }
+
+    if (useIntroCanvas) {
+      if (videoEl) videoEl.hidden = true;
+      canvasEl.hidden = false;
+      preloader.classList.remove("has-fallback");
+      canvasEl.classList.add("is-ready");
+
+      const first = new Image();
+      first.decoding = "async";
+      first.onload = () => drawIntroFrame(0);
+      first.src = introFrames[0];
+      introImages[0] = first;
+
+      let introCursor = 1;
+      const loadNextIntro = () => {
+        if (dismissed || introCursor >= introFrames.length) return;
+        const i = introCursor++;
+        const im = new Image();
+        im.decoding = "async";
+        im.onload = im.onerror = loadNextIntro;
+        im.src = introFrames[i];
+        introImages[i] = im;
+      };
+      for (let c = 0; c < 6; c++) loadNextIntro();
+    } else if (videoEl && isRealUrl(CONFIG.PRELOADER_VIDEO_URL)) {
+      if (canvasEl) canvasEl.hidden = true;
+      videoEl.hidden = false;
       videoEl.src = CONFIG.PRELOADER_VIDEO_URL;
       const showPreloaderVideo = () => {
         preloader.classList.remove("has-fallback");
@@ -286,12 +360,6 @@
       preloader.classList.add("has-fallback");
     }
 
-    let progress = 0;
-    let dismissed = false;
-    const minDuration = PREFERS_REDUCED_MOTION ? 250 : 2100;
-    const maxCapMs = 3800;
-    const startTime = performance.now();
-
     function dismissPreloader() {
       if (dismissed) return;
       dismissed = true;
@@ -316,6 +384,16 @@
       const elapsed = Math.max(0, now - startTime);
       const ratio = Math.min(1, elapsed / minDuration);
       progress = Math.round(ratio * 100);
+
+      if (useIntroCanvas) {
+        const targetIdx = Math.min(
+          introFrames.length - 1,
+          Math.floor(ratio * (introFrames.length - 1))
+        );
+        if (targetIdx !== lastIntroFrameDrawn) {
+          drawIntroFrame(targetIdx);
+        }
+      }
 
       if (fillEl) fillEl.style.width = `${progress}%`;
       if (percentEl) percentEl.textContent = `${progress}%`;
@@ -476,6 +554,160 @@
     state.heroRafId = window.requestAnimationFrame(loop);
   }
 
+  function drawFrameCover(canvas, img) {
+    if (!canvas || !img || !img.complete || !img.naturalWidth) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const ch = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const dx = (cw - dw) * 0.5;
+    const dy = (ch - dh) * 0.5;
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function findMonotonicReadyFrameIndex(targetIdx, currentIdx) {
+    const ready = state.frameReady;
+    const len = ready.length;
+    if (!len) return -1;
+    if (ready[targetIdx]) return targetIdx;
+
+    if (currentIdx < 0) {
+      for (let i = targetIdx; i >= 0; i--) {
+        if (ready[i]) return i;
+      }
+      for (let i = targetIdx + 1; i < len; i++) {
+        if (ready[i]) return i;
+      }
+      return -1;
+    }
+
+    if (targetIdx >= currentIdx) {
+      for (let i = targetIdx - 1; i >= currentIdx; i--) {
+        if (ready[i]) return i;
+      }
+    } else {
+      for (let i = targetIdx + 1; i <= currentIdx; i++) {
+        if (ready[i]) return i;
+      }
+    }
+    return currentIdx;
+  }
+
+  function startFrameRenderLoop(canvas, modeSnapshot) {
+    if (state.heroRafId) {
+      window.cancelAnimationFrame(state.heroRafId);
+      state.heroRafId = null;
+    }
+
+    function loop() {
+      if (!state.useFrameSequence || state.currentVideoMode !== modeSnapshot) return;
+      state.smoothedFrameIndex += (state.targetFrameIndex - state.smoothedFrameIndex) * 0.18;
+      const desiredIdx = Math.max(
+        0,
+        Math.min(state.frameUrls.length - 1, Math.round(state.smoothedFrameIndex))
+      );
+
+      const bestIdx = findMonotonicReadyFrameIndex(desiredIdx, state.drawnFrameIndex);
+      if (bestIdx !== -1 && bestIdx !== state.drawnFrameIndex) {
+        const img = state.frameImages[bestIdx];
+        if (img && img.complete && img.naturalWidth > 0) {
+          drawFrameCover(canvas, img);
+          state.drawnFrameIndex = bestIdx;
+        }
+      }
+      state.heroRafId = window.requestAnimationFrame(loop);
+    }
+
+    state.heroRafId = window.requestAnimationFrame(loop);
+  }
+
+  function initFrameSequence(canvas, urls, modeSnapshot) {
+    state.useFrameSequence = true;
+    state.frameUrls = urls;
+    state.frameImages = new Array(urls.length);
+    state.frameReady = new Array(urls.length).fill(false);
+    state.frameRequested = new Array(urls.length).fill(false);
+    state.targetFrameIndex = 0;
+    state.smoothedFrameIndex = 0;
+    state.drawnFrameIndex = -1;
+
+    function markReady(i, img) {
+      if (state.currentVideoMode !== modeSnapshot) return;
+      const done = () => {
+        if (state.currentVideoMode !== modeSnapshot) return;
+        state.frameReady[i] = true;
+        if (i === 0 && state.drawnFrameIndex === -1) {
+          drawFrameCover(canvas, img);
+          state.drawnFrameIndex = 0;
+        }
+      };
+      if (typeof img.decode === "function") {
+        img.decode().then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
+    // Load frame 0 immediately for instant first paint
+    state.frameRequested[0] = true;
+    const firstImg = new Image();
+    firstImg.decoding = "async";
+    firstImg.onload = () => markReady(0, firstImg);
+    firstImg.src = urls[0];
+    state.frameImages[0] = firstImg;
+
+    function pickNextIndex() {
+      const target = Math.max(0, Math.min(urls.length - 1, Math.round(state.targetFrameIndex)));
+      // Prioritize a small window around the user's current scroll position first
+      const winStart = Math.max(0, target - 2);
+      const winEnd = Math.min(urls.length - 1, target + 10);
+      for (let i = winStart; i <= winEnd; i++) {
+        if (!state.frameRequested[i]) return i;
+      }
+      // Otherwise load sequentially from frame 1 to the end
+      for (let i = 1; i < urls.length; i++) {
+        if (!state.frameRequested[i]) return i;
+      }
+      return -1;
+    }
+
+    const concurrency = 10;
+    function loadNext() {
+      if (state.currentVideoMode !== modeSnapshot) return;
+      const i = pickNextIndex();
+      if (i === -1) return;
+      state.frameRequested[i] = true;
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        markReady(i, img);
+        loadNext();
+      };
+      img.onerror = loadNext;
+      img.src = urls[i];
+      state.frameImages[i] = img;
+    }
+    for (let c = 0; c < concurrency; c++) {
+      loadNext();
+    }
+
+    startFrameRenderLoop(canvas, modeSnapshot);
+  }
+
   function buildHeroScrollTrigger(videoEl) {
     if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
       return;
@@ -501,7 +733,9 @@
       scrub: true,
       onUpdate: (self) => {
         const p = self.progress;
-        if (state.videoReady && !state.videoFailed && videoEl.duration > 0 && !PREFERS_REDUCED_MOTION) {
+        if (state.useFrameSequence && state.frameUrls.length > 1 && !PREFERS_REDUCED_MOTION) {
+          state.targetFrameIndex = p * (state.frameUrls.length - 1);
+        } else if (state.videoReady && !state.videoFailed && videoEl.duration > 0 && !PREFERS_REDUCED_MOTION) {
           state.targetVideoTime = p * (videoEl.duration - 0.05);
         }
         updateBeatsAndOverlay(p, beats, scrollCue, progressBar, veil, fallbackStage, fallbackImg);
@@ -514,6 +748,7 @@
 
   function loadAppropriateHeroVideo(forceReload) {
     const videoEl = document.getElementById("hero-video");
+    const canvasEl = document.getElementById("hero-canvas");
     const fallbackStage = document.getElementById("hero-fallback-stage");
     const fallbackImg = document.getElementById("hero-fallback-img");
     if (!videoEl) return;
@@ -523,10 +758,32 @@
     if (!forceReload && state.currentVideoMode === nextMode) return;
 
     state.currentVideoMode = nextMode;
+    state.useFrameSequence = false;
     state.videoReady = false;
     state.videoFailed = false;
     state.targetVideoTime = 0;
     state.smoothedVideoTime = 0;
+
+    if (state.heroRafId) {
+      window.cancelAnimationFrame(state.heroRafId);
+      state.heroRafId = null;
+    }
+
+    const frameList = mobile ? HERO_FRAMES.mobile || [] : HERO_FRAMES.desktop || [];
+    if (canvasEl && frameList.length > 0 && !PREFERS_REDUCED_MOTION) {
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.hidden = true;
+      canvasEl.hidden = false;
+      if (fallbackStage) fallbackStage.classList.remove("is-active");
+      initFrameSequence(canvasEl, frameList, nextMode);
+      buildHeroScrollTrigger(videoEl);
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      return;
+    }
+
+    if (canvasEl) canvasEl.hidden = true;
+    videoEl.hidden = false;
 
     const videoUrl = mobile ? CONFIG.MOBILE_VIDEO_URL : CONFIG.DESKTOP_VIDEO_URL;
     const posterUrl = mobile

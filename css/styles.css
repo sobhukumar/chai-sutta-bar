@@ -425,7 +425,8 @@ html.preloader-already-seen #preloader {
   margin-bottom: 0.85rem;
 }
 
-.preloader__video {
+.preloader__video,
+.preloader__canvas {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -434,7 +435,13 @@ html.preloader-already-seen #preloader {
   transition: opacity 0.45s ease;
 }
 
-.preloader__video.is-ready {
+.preloader__canvas[hidden],
+.preloader__video[hidden] {
+  display: none;
+}
+
+.preloader__video.is-ready,
+.preloader__canvas.is-ready {
   opacity: 1;
 }
 
@@ -811,7 +818,7 @@ html.preloader-already-seen #preloader {
    ========================================================================== */
 .cinematic-hero {
   position: relative;
-  height: 380vh;
+  height: 550vh;
   background: var(--espresso-deep);
 }
 
@@ -825,7 +832,8 @@ html.preloader-already-seen #preloader {
   background: var(--espresso-deep);
 }
 
-.cinematic-hero__video {
+.cinematic-hero__video,
+.cinematic-hero__canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -836,6 +844,11 @@ html.preloader-already-seen #preloader {
   transform: translateZ(0);
   backface-visibility: hidden;
   will-change: transform;
+}
+
+.cinematic-hero__canvas[hidden],
+.cinematic-hero__video[hidden] {
+  display: none;
 }
 
 .cinematic-hero__fallback {
@@ -2185,7 +2198,7 @@ html.preloader-already-seen #preloader {
 
 @media (max-width: 768px) {
   .cinematic-hero {
-    height: 340vh;
+    height: 480vh;
   }
 
   .csb-menu-collections {

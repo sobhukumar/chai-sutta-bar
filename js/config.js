@@ -18,9 +18,11 @@ window.CSB_CONFIG = {
   MOBILE_VIDEO_URL:
     "https://res.cloudinary.com/ew4jkfow/video/upload/v1797433332/1216.mp4",
 
-  // C. Preloader & Navbar Logo Video (Separate local asset video)
-  PRELOADER_VIDEO_URL: "./assets/video/Recording 2026-12-17 162502.mp4",
-  NAVBAR_LOGO_VIDEO_URL: "./assets/video/Recording 2026-12-17 162502.mp4",
+  // C. Preloader & Navbar Logo Video (Separate Cloudinary video)
+  PRELOADER_VIDEO_URL:
+    "https://res.cloudinary.com/ew4jkfow/video/upload/v1797563977/Recording_2026-12-17_162502.mp4",
+  NAVBAR_LOGO_VIDEO_URL:
+    "https://res.cloudinary.com/ew4jkfow/video/upload/v1797563977/Recording_2026-12-17_162502.mp4",
 
   // Poster & Fallback Visuals
   PRELOADER_FALLBACK_IMAGE_URL:
@@ -124,7 +126,7 @@ window.CSB_CONFIG = {
   CONTACT_NUMBER: "+91 9124024350",
   WHATSAPP_NUMBER: "919124024350",
   CONTACT_EMAIL: "info@chaisuttabarindia.com",
-  OPENING_HOURS: "",
+  OPENING_HOURS: "11:00 AM – 10:00 PM",
 
   // Social Links (replace with official branch profile URLs)
   INSTAGRAM_URL: "https://www.instagram.com/",

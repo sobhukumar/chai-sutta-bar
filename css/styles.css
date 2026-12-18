@@ -811,7 +811,7 @@ html.preloader-already-seen #preloader {
    ========================================================================== */
 .cinematic-hero {
   position: relative;
-  height: 460vh;
+  height: 380vh;
   background: var(--espresso-deep);
 }
 
@@ -833,6 +833,9 @@ html.preloader-already-seen #preloader {
   object-fit: cover;
   object-position: center;
   z-index: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
 }
 
 .cinematic-hero__fallback {
@@ -2182,7 +2185,7 @@ html.preloader-already-seen #preloader {
 
 @media (max-width: 768px) {
   .cinematic-hero {
-    height: 410vh;
+    height: 340vh;
   }
 
   .csb-menu-collections {

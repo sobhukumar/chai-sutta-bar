@@ -432,16 +432,42 @@
       state.heroRafId = null;
     }
 
-    function loop() {
+    let isSeeking = false;
+    let lastSeekStartedAt = 0;
+
+    if (!videoEl.dataset.seekedBound) {
+      videoEl.dataset.seekedBound = "1";
+      videoEl.addEventListener("seeked", () => {
+        isSeeking = false;
+      });
+    }
+
+    function loop(now) {
       if (state.videoReady && !state.videoFailed && videoEl.duration > 0) {
-        // Gentle lerp for silky scrubbing without flooding video decoder
-        state.smoothedVideoTime += (state.targetVideoTime - state.smoothedVideoTime) * 0.22;
+        // Smooth exponential interpolation toward target scroll time
+        state.smoothedVideoTime += (state.targetVideoTime - state.smoothedVideoTime) * 0.28;
         const clamped = Math.max(0, Math.min(videoEl.duration - 0.04, state.smoothedVideoTime));
 
-        if (!videoEl.seeking && Math.abs(videoEl.currentTime - clamped) > 0.025) {
+        // Watchdog: never allow a stalled browser seek to freeze the video
+        if (isSeeking && now - lastSeekStartedAt > 280) {
+          isSeeking = false;
+        }
+
+        const timeDiff = Math.abs(videoEl.currentTime - clamped);
+        const minIntervalElapsed = now - lastSeekStartedAt >= 30;
+
+        if (!isSeeking && !videoEl.seeking && minIntervalElapsed && timeDiff > 0.03) {
+          isSeeking = true;
+          lastSeekStartedAt = now;
           try {
-            videoEl.currentTime = clamped;
-          } catch (e) {}
+            if (typeof videoEl.fastSeek === "function" && timeDiff > 0.8) {
+              videoEl.fastSeek(clamped);
+            } else {
+              videoEl.currentTime = clamped;
+            }
+          } catch (e) {
+            isSeeking = false;
+          }
         }
       }
       state.heroRafId = window.requestAnimationFrame(loop);
@@ -530,9 +556,8 @@
       state.videoFailed = false;
       videoEl.pause();
       try {
-        videoEl.currentTime = 0.01;
+        videoEl.currentTime = Math.max(0.01, state.targetVideoTime || 0.01);
       } catch (e) {}
-      buildHeroScrollTrigger(videoEl);
       startVideoSeekLoop(videoEl);
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     };
@@ -549,12 +574,42 @@
     videoEl.onloadedmetadata = onLoadedMetadata;
     videoEl.onerror = onVideoError;
 
-    // Initialize ScrollTrigger immediately for text beats while metadata streams,
-    // then re-sync cleanly once metadata resolves.
+    // Initialize ScrollTrigger once for text beats while video buffers
     buildHeroScrollTrigger(videoEl);
 
+    // Set direct streaming src immediately, then upgrade to in-memory Blob URL
+    // so every scroll seek reads from RAM with zero network range-request lag.
     videoEl.src = videoUrl;
     videoEl.load();
+
+    if (window.fetch && window.URL && typeof window.URL.createObjectURL === "function") {
+      fetch(videoUrl, { mode: "cors" })
+        .then((resp) => {
+          if (!resp.ok) throw new Error("Blob fetch failed");
+          return resp.blob();
+        })
+        .then((blob) => {
+          if (state.currentVideoMode !== nextMode) return;
+          const blobUrl = URL.createObjectURL(blob);
+          const resumeTime = state.targetVideoTime || videoEl.currentTime || 0.01;
+          metadataResolved = false;
+          videoEl.src = blobUrl;
+          videoEl.load();
+          videoEl.onloadedmetadata = () => {
+            metadataResolved = true;
+            state.videoReady = true;
+            state.videoFailed = false;
+            videoEl.pause();
+            try {
+              videoEl.currentTime = Math.min(videoEl.duration - 0.05, Math.max(0.01, resumeTime));
+            } catch (e) {}
+            startVideoSeekLoop(videoEl);
+          };
+        })
+        .catch(() => {
+          // Direct streaming src remains active if CORS blob preload is unavailable
+        });
+    }
 
     // If metadata hasn't arrived within 6s (slow network), keep fallback visuals active
     window.setTimeout(() => {
@@ -621,9 +676,8 @@
         onLeaveBack: hideNavbar,
         onRefresh: syncNavbarToScrollPosition,
       });
-    } else {
-      window.addEventListener("scroll", syncNavbarToScrollPosition, { passive: true });
     }
+    window.addEventListener("scroll", syncNavbarToScrollPosition, { passive: true });
 
     syncNavbarToScrollPosition();
 
